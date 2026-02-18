@@ -58,7 +58,6 @@ class TimerScreen extends StatelessWidget {
 
                 const SizedBox(height: 30),
 
-                // START / PAUSE
                 SizedBox(
                   width: 250,
                   height: 50,
@@ -77,7 +76,6 @@ class TimerScreen extends StatelessWidget {
 
                 const SizedBox(height: 16),
 
-                // 🆕 "I AM FULL" OPTION (ONLY DURING EATING)
                 if (timer.phase == MealPhase.eating)
                   TextButton(
                     onPressed: timer.skipEatingAndStartRest,
@@ -98,9 +96,6 @@ class TimerScreen extends StatelessWidget {
     );
   }
 
-  // ------------------------------
-  // BACK PRESS HANDLER
-  // ------------------------------
   Future<bool> _onBackPressed(BuildContext context) async {
     final timerProvider = Provider.of<TimerProvider>(context, listen: false);
 
@@ -141,9 +136,6 @@ class TimerScreen extends StatelessWidget {
   }
 }
 
-// ------------------------------
-// FINISHED VIEW
-// ------------------------------
 class _FinishedView extends StatelessWidget {
   final TimerProvider timer;
 

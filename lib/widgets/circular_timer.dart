@@ -2,7 +2,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 class CircularTimer extends StatelessWidget {
-  final double progress; // 0.0 → 1.0
+  final double progress;
   final String timeText;
 
   const CircularTimer({
@@ -19,7 +19,6 @@ class CircularTimer extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          // OUTER GREY RING
           Container(
             width: 300,
             height: 300,
@@ -29,7 +28,6 @@ class CircularTimer extends StatelessWidget {
             ),
           ),
 
-          // INNER WHITE CIRCLE
           Container(
             width: 240,
             height: 240,
@@ -39,13 +37,11 @@ class CircularTimer extends StatelessWidget {
             ),
           ),
 
-          // TICKS + GREEN PROGRESS
           CustomPaint(
             size: const Size(260, 260),
             painter: _TimerPainter(progress),
           ),
 
-          // CENTER TEXT
           Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -80,7 +76,7 @@ class _TimerPainter extends CustomPainter {
     final center = size.center(Offset.zero);
     final radius = size.width / 2;
 
-    // GREEN PROGRESS ARC
+    
     final arcPaint = Paint()
       ..color = const Color(0xFF4CAF50)
       ..strokeWidth = 12
@@ -95,7 +91,7 @@ class _TimerPainter extends CustomPainter {
       arcPaint,
     );
 
-    // TICK MARKS
+   
     final tickPaint = Paint()
       ..color = const Color(0xFF4CAF50)
       ..strokeWidth = 2;

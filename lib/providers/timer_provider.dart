@@ -18,7 +18,6 @@ class TimerProvider extends ChangeNotifier {
   bool _isRunning = false;
   bool _soundOn = true;
 
-  // ---------------- GETTERS ----------------
   MealPhase get phase => _phase;
   int get remainingSeconds => _remainingSeconds;
   bool get isRunning => _isRunning;
@@ -30,7 +29,6 @@ class TimerProvider extends ChangeNotifier {
     return 1 - (_remainingSeconds / _totalSeconds);
   }
 
-  // ---------------- ACTIONS ----------------
   void start() {
     if (_isRunning) return;
     _isRunning = true;
@@ -58,7 +56,6 @@ class TimerProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// 🆕 User finishes early (only works before break)
   void skipEatingAndStartRest() {
     if (_phase != MealPhase.eating || _breakDone) return;
 
@@ -72,7 +69,6 @@ class TimerProvider extends ChangeNotifier {
     _startTimer();
   }
 
-  // ---------------- INTERNAL ----------------
   void _startTimer() {
     _timer?.cancel();
 
@@ -80,7 +76,6 @@ class TimerProvider extends ChangeNotifier {
       if (_remainingSeconds > 0) {
         _remainingSeconds--;
 
-        // 🔔 Play sound in last 5 seconds
         if (_soundOn && _remainingSeconds <= 5 && _remainingSeconds > 0) {
           _playBeep();
         }
@@ -97,7 +92,6 @@ class TimerProvider extends ChangeNotifier {
 
     if (_phase == MealPhase.eating) {
       if (!_breakDone) {
-        // ➜ FIRST EAT → REST
         _phase = MealPhase.resting;
         _totalSeconds = 15;
         _remainingSeconds = 15;
@@ -105,13 +99,11 @@ class TimerProvider extends ChangeNotifier {
         notifyListeners();
         _startTimer();
       } else {
-        // ➜ SECOND EAT → FINISH
         _phase = MealPhase.finished;
         _isRunning = false;
         notifyListeners();
       }
     } else if (_phase == MealPhase.resting) {
-      // ➜ REST → SECOND EAT
       _breakDone = true;
       _phase = MealPhase.eating;
       _totalSeconds = 60;

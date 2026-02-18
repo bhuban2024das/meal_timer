@@ -1,85 +1,3 @@
-// import 'package:flutter/material.dart';
-// import 'package:provider/provider.dart';
-
-// import '../providers/hunger_provider.dart';
-// import 'timer_screen.dart';
-
-// class HungerScreen extends StatelessWidget {
-//   const HungerScreen({super.key});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       backgroundColor: Colors.black,
-//       appBar: AppBar(
-//         title: const Text("Hunger Level"),
-//         backgroundColor: Colors.black,
-//       ),
-//       body: Consumer<HungerProvider>(
-//         builder: (context, hungerProvider, _) {
-//           return Column(
-//             mainAxisAlignment: MainAxisAlignment.center,
-//             children: [
-//               const Text(
-//                 "Current Hunger Level?",
-//                 style: TextStyle(fontSize: 26, color: Colors.white),
-//               ),
-
-//               const SizedBox(height: 40),
-
-//               Row(
-//                 mainAxisAlignment: MainAxisAlignment.center,
-//                 children: List.generate(4, (index) {
-//                   final level = index + 1;
-//                   final isSelected = hungerProvider.level == level;
-
-//                   return GestureDetector(
-//                     onTap: () => hungerProvider.setLevel(level),
-//                     child: Container(
-//                       margin: const EdgeInsets.symmetric(horizontal: 12),
-//                       width: 70,
-//                       height: 70,
-//                       decoration: BoxDecoration(
-//                         color: isSelected ? Colors.green : Colors.grey.shade800,
-//                         shape: BoxShape.circle,
-//                       ),
-//                       child: Center(
-//                         child: Text(
-//                           "$level",
-//                           style: const TextStyle(
-//                             fontSize: 22,
-//                             color: Colors.white,
-//                           ),
-//                         ),
-//                       ),
-//                     ),
-//                   );
-//                 }),
-//               ),
-
-//               const SizedBox(height: 80),
-
-//               SizedBox(
-//                 width: 250,
-//                 height: 50,
-//                 child: ElevatedButton(
-//                   onPressed: () {
-//                     Navigator.push(
-//                       context,
-//                       MaterialPageRoute(builder: (_) => const TimerScreen()),
-//                     );
-//                   },
-//                   child: const Text("NEXT"),
-//                 ),
-//               ),
-//             ],
-//           );
-//         },
-//       ),
-//     );
-//   }
-// }
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -108,7 +26,6 @@ class HungerScreen extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // Top helper text
                 const Text(
                   "First things first, select your",
                   style: TextStyle(color: Colors.grey),
@@ -116,7 +33,6 @@ class HungerScreen extends StatelessWidget {
 
                 const SizedBox(height: 10),
 
-                // Title
                 const Text(
                   "Current Hunger Level?",
                   style: TextStyle(fontSize: 28, color: Colors.white),
@@ -124,7 +40,6 @@ class HungerScreen extends StatelessWidget {
 
                 const SizedBox(height: 20),
 
-                // Selected number
                 Text(
                   "$level",
                   style: const TextStyle(
@@ -136,7 +51,6 @@ class HungerScreen extends StatelessWidget {
 
                 const SizedBox(height: 10),
 
-                // Subtitle
                 Text(
                   config.subtitle,
                   textAlign: TextAlign.center,
@@ -145,7 +59,6 @@ class HungerScreen extends StatelessWidget {
 
                 const SizedBox(height: 60),
 
-                // Number selector
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: List.generate(4, (index) {
@@ -195,7 +108,6 @@ class HungerScreen extends StatelessWidget {
 
                 const SizedBox(height: 60),
 
-                // Bottom message
                 Text(
                   config.message,
                   textAlign: TextAlign.center,
@@ -204,7 +116,6 @@ class HungerScreen extends StatelessWidget {
 
                 const SizedBox(height: 50),
 
-                // Next button
                 SizedBox(
                   width: double.infinity,
                   height: 52,
@@ -234,9 +145,6 @@ class HungerScreen extends StatelessWidget {
   }
 }
 
-/// ------------------------------
-/// UI CONFIG FOR EACH LEVEL
-/// ------------------------------
 class _HungerUIConfig {
   final String subtitle;
   final String message;
